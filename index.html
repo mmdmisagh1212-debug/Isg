@@ -1,1 +1,328 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WireGuard4582</title>
+<style>
+:root{--bg:#06101f;--bg2:#0a1a31;--panel:#0d203b;--panel2:#102a4b;--line:#24558b;--blue:#078fff;--cyan:#39dfff;--txt:#edf7ff;--muted:#9bb2cc;--field:#08182c;--soft:#102b4b;--glow:0 0 24px #078fff44;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,var(--bg2),var(--bg));color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--blue);color:white;background:linear-gradient(125deg,var(--blue),#2635d9);border-radius:13px;padding:12px 17px;box-shadow:var(--glow)}
+.wrap{max-width:1120px;margin:auto;padding:20px}
+.login{min-height:100vh;display:grid;place-items:end center;padding:22px 18px 5vh;background:linear-gradient(180deg,#02081722,#020817e8),url('wg4582_battleground.jpg') center 28%/cover no-repeat}
+.login-card{width:min(470px,100%);padding:25px 24px;background:#08182cee;border:1px solid var(--blue);border-radius:25px;box-shadow:var(--shadow),0 0 38px #078fff55;text-align:center;backdrop-filter:blur(13px)}
+.login-mark{font-size:42px;color:var(--cyan)}
+.brand{font-size:32px;font-weight:900;text-shadow:0 0 20px var(--blue)}
+.sub{color:var(--cyan);margin:8px 0 25px}
+.fieldwrap{position:relative;margin:12px 0}
+.field{width:100%;padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--field);color:var(--txt);text-align:right}
+.login button{width:100%;margin-top:13px;font-size:17px;padding:15px}
+.hint,.muted{font-size:13px;color:var(--muted)}
+.login-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top .brand{font-size:25px}
+.nav,.actions,.themeopts{display:flex;gap:8px;flex-wrap:wrap}
+.nav button,.secondary{background:var(--soft);border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.nav button.active{background:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}
+.stat,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:25px;color:var(--cyan);margin-top:9px}
+.card{margin:14px 0}
+.card h2{font-size:18px;margin:0 0 15px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.formgrid label{font-size:13px;color:var(--muted)}
+.formgrid input,.formgrid select{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--field);color:var(--txt)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0}
+.item strong{display:block;margin-bottom:6px}
+.tag{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--soft);color:var(--cyan);font-size:11px;margin:3px}
+.danger{background:#78253b;box-shadow:none;border-color:#a53a58}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--cyan);padding:12px 18px;border-radius:12px;display:none;z-index:5}
+.swatch{width:48px;height:40px;border-radius:12px;padding:0}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin:30px 0 12px}
+body[data-theme="light"]{--bg:#eef3fa;--bg2:#dce7f5;--panel:#fff;--panel2:#f4f8ff;--line:#c3d2e6;--txt:#17263a;--muted:#60748d;--field:#fff;--soft:#e6eef9}
+body[data-theme="purple"]{--blue:#9a62f5;--cyan:#d4b5ff;--line:#63439a;--panel:#211637;--panel2:#30204c;--bg:#100b1b;--bg2:#1b1230;--field:#180f29;--soft:#30204c}
+body[data-theme="red"]{--blue:#ed5367;--cyan:#ffadb8;--line:#8c3444;--panel:#2a1420;--panel2:#3b1b2a;--bg:#140a10;--bg2:#24101a;--field:#1c0d15;--soft:#3b1b2a}
+body[data-theme="green"]{--blue:#17ad83;--cyan:#8af0cf;--line:#276d5b;--panel:#10271f;--panel2:#17382d;--bg:#07150f;--bg2:#0d2118;--field:#0b1c14;--soft:#17382d}
+body[data-theme="orange"]{--blue:#e88a2e;--cyan:#ffd092;--line:#87552a;--panel:#2a1c11;--panel2:#3b2818;--bg:#160e07;--bg2:#26170b;--field:#1c1209;--soft:#3b2818}
+@media(max-width:700px){.login{background-position:center 22%;padding-bottom:4vh}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.wrap{padding:13px}.login-card{padding:22px 17px}}
+</style>
+</head>
+<body>
 
+<section id="login" class="login">
+<div class="login-card">
+<div class="login-mark">♛</div>
+<div class="brand">WireGuard4582</div>
+<div class="sub">ورود امن به پنل مدیریت</div>
+<div class="fieldwrap"><input id="user" class="field" placeholder="نام کاربری"></div>
+<div class="fieldwrap"><input id="pass" class="field" placeholder="رمز عبور" type="password"></div>
+<button onclick="login()">ورود به پنل ➜</button>
+<div class="hint">مدیریت کانفیگ‌ها · داشبورد اختصاصی</div>
+<div class="login-foot">اتصال سریع ⚡ مدیریت آسان ⚡ WireGuard4582</div>
+</div>
+</section>
+
+<main id="app" class="wrap hidden">
+<header class="top">
+<div><div class="brand">WireGuard4582</div><div class="muted">پنل مدیریت کانفیگ</div></div>
+<nav class="nav">
+<button class="active" onclick="tab('dash',this)">داشبورد</button>
+<button onclick="tab('create',this)">ساخت کانفیگ</button>
+<button onclick="tab('configs',this)">کانفیگ‌ها</button>
+<button onclick="tab('settings',this)">تنظیمات</button>
+<button class="secondary" onclick="logout()">خروج</button>
+</nav>
+</header>
+
+<section id="dash">
+<div class="grid">
+<div class="stat">کل کانفیگ‌ها<b id="count">۴</b></div>
+<div class="stat">فعال<b id="active">۴</b></div>
+<div class="stat">حجم ثبت‌شده<b id="volume">۸ GB</b></div>
+<div class="stat">سرورها<b>۴</b></div>
+</div>
+<div class="card">
+<h2>وضعیت پنل</h2>
+<p class="muted">مدیریت فایل‌ها و پروفایل‌های ثبت‌شده</p>
+<div class="actions">
+<button onclick="tab('create',document.querySelectorAll('.nav button')[1])">＋ ساخت کانفیگ</button>
+<button class="secondary" onclick="tab('configs',document.querySelectorAll('.nav button')[2])">مشاهده کانفیگ‌ها</button>
+</div>
+</div>
+<div class="card"><h2>آخرین کانفیگ‌ها</h2><div id="recent"></div></div>
+</section>
+
+<section id="create" class="hidden">
+<div class="card">
+<h2>ساخت کانفیگ از سرور پایه</h2>
+<div class="formgrid">
+<label>نام کانفیگ<input id="cname" placeholder="مثلاً تست پابجی"></label>
+<label>نوع سرور<select id="server"><option>تانل-مستقیم</option><option>تانل</option><option>مستقیم</option><option>اسپوف</option></select></label>
+<label>حجم (GB)<input id="gb" type="number" min="1" value="5"></label>
+<label>اعتبار (روز)<input id="days" type="number" min="1" value="30"></label>
+<label>تعداد کاربر<input id="users" type="number" min="1" value="1"></label>
+<label>سیم‌کارت<select id="sim"><option>همه سیم‌کارت‌ها</option><option>ایرانسل</option><option>همراه اول</option><option>رایتل</option></select></label>
+<label>کانفیگ پایه<select id="base"><option value="FAST">FAST</option><option value="Singapore">Singapore</option><option value="UAE">UAE</option><option value="Turkey">Turkey</option></select></label>
+</div>
+<div class="actions"><button onclick="createConfig()">ساخت و افزودن به پنل</button></div>
+</div>
+</section>
+
+<section id="configs" class="hidden">
+<div class="card"><h2>فهرست کانفیگ‌ها</h2><div id="allconfigs"></div></div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="card">
+<h2>تغییر رمز پنل</h2>
+<div class="formgrid">
+<label>رمز فعلی<input id="oldpass" type="password"></label>
+<label>رمز جدید<input id="newpass" type="password"></label>
+</div>
+<div class="actions"><button onclick="changePass()">ذخیره رمز جدید</button></div>
+</div>
+<div class="card">
+<h2>تغییر تم پنل</h2>
+<div class="themeopts">
+<button class="swatch" style="background:#078fff" onclick="theme('blue')"></button>
+<button class="swatch" style="background:#9a62f5" onclick="theme('purple')"></button>
+<button class="swatch" style="background:#ed5367" onclick="theme('red')"></button>
+<button class="swatch" style="background:#17ad83" onclick="theme('green')"></button>
+<button class="swatch" style="background:#e88a2e" onclick="theme('orange')"></button>
+<button class="swatch" style="background:#eef3fa" onclick="theme('light')"></button>
+</div>
+</div>
+</section>
+<div class="footer">WireGuard4582 · مدیریت پنل</div>
+</main>
+<div id="toast" class="toast"></div>
+
+<script>
+const templates={
+FAST:`[Interface]
+PrivateKey = YOUR_PRIVATE_KEY
+Address = YOUR_CLIENT_ADDRESS
+DNS = 1.1.1.1
+MTU = 1420
+
+[Peer]
+PublicKey = YOUR_SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = YOUR_SERVER_IP:51820
+PersistentKeepalive = 25`,
+Singapore:`[Interface]
+PrivateKey = YOUR_PRIVATE_KEY
+Address = YOUR_CLIENT_ADDRESS
+DNS = 1.1.1.1
+MTU = 1420
+
+[Peer]
+PublicKey = YOUR_SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = YOUR_SERVER_IP:51820
+PersistentKeepalive = 25`,
+UAE:`[Interface]
+PrivateKey = YOUR_PRIVATE_KEY
+Address = YOUR_CLIENT_ADDRESS
+DNS = 1.1.1.1
+MTU = 1420
+
+[Peer]
+PublicKey = YOUR_SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = YOUR_SERVER_IP:51820
+PersistentKeepalive = 25`,
+Turkey:`[Interface]
+PrivateKey = YOUR_PRIVATE_KEY
+Address = YOUR_CLIENT_ADDRESS
+DNS = 1.1.1.1
+MTU = 1420
+
+[Peer]
+PublicKey = YOUR_SERVER_PUBLIC_KEY
+AllowedIPs = 0.0.0.0/0
+Endpoint = YOUR_SERVER_IP:51820
+PersistentKeepalive = 25`
+};
+
+let configs=JSON.parse(localStorage.getItem('wg4582_configs')||'null')||[
+{name:'FAST',server:'تانل-مستقیم',gb:2,days:100,sim:'همه سیم‌کارت‌ها',base:'FAST',enabled:true},
+{name:'Singapore',server:'تانل',gb:2,days:100,sim:'همه سیم‌کارت‌ها',base:'Singapore',enabled:true},
+{name:'UAE',server:'مستقیم',gb:2,days:100,sim:'همه سیم‌کارت‌ها',base:'UAE',enabled:true},
+{name:'Turkey',server:'اسپوف',gb:2,days:100,sim:'همه سیم‌کارت‌ها',base:'Turkey',enabled:true}
+];
+
+let password=localStorage.getItem('wg4582_pass')||'WireGuard4582';
+
+function save(){
+localStorage.setItem('wg4582_configs',JSON.stringify(configs));
+render();
+}
+
+function login(){
+if(document.getElementById('user').value==='misi4582_1347'&&document.getElementById('pass').value===password){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+render();
+}else toast('نام کاربری یا رمز عبور اشتباه است');
+}
+
+function logout(){
+document.getElementById('app').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+}
+
+function tab(id,b){
+['dash','create','configs','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+if(b)b.classList.add('active');
+}
+
+function createConfig(){
+let name=document.getElementById('cname').value.trim();
+if(!name)return toast('نام کانفیگ را وارد کن');
+let base=document.getElementById('base').value;
+configs.unshift({
+name,
+server:document.getElementById('server').value,
+gb:+document.getElementById('gb').value,
+days:+document.getElementById('days').value,
+users:+document.getElementById('users').value,
+sim:document.getElementById('sim').value,
+base,
+enabled:true
+});
+save();
+document.getElementById('cname').value='';
+tab('configs',document.querySelectorAll('.nav button')[2]);
+toast('به فهرست پنل اضافه شد');
+}
+
+function download(i){
+let c=configs[i],content=templates[c.base];
+let blob=new Blob([`# Profile: ${c.name}\n# Volume: ${c.gb} GB\n# Days: ${c.days}\n`+content],{type:'text/plain'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download=c.name.replace(/[^\w\u0600-\u06FF-]/g,'_')+'.conf';
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function remove(i){
+if(confirm('این مورد از فهرست پنل حذف شود؟')){
+configs.splice(i,1);
+save();
+}
+}
+
+function rename(i){
+let n=prompt('نام جدید',configs[i].name);
+if(n&&n.trim()){configs[i].name=n.trim();save();}
+}
+
+function toggle(i){
+configs[i].enabled=!configs[i].enabled;
+save();
+}
+
+function row(c,i){
+return `<div class="item">
+<div><strong>${esc(c.name)}</strong>
+<span class="tag">${esc(c.server)}</span>
+<span class="tag">${c.gb} GB</span>
+<span class="tag">${c.days} روز</span>
+<span class="tag">${c.enabled?'فعال':'غیرفعال'}</span>
+<div class="muted">سیم‌کارت: ${esc(c.sim||'—')} · پایه: ${esc(c.base)}</div>
+</div>
+<div class="actions">
+<button onclick="download(${i})">دانلود</button>
+<button class="secondary" onclick="rename(${i})">تغییر نام</button>
+<button class="secondary" onclick="toggle(${i})">${c.enabled?'غیرفعال':'فعال'}</button>
+<button class="danger" onclick="remove(${i})">حذف</button>
+</div></div>`;
+}
+
+function render(){
+document.getElementById('count').textContent=configs.length;
+document.getElementById('active').textContent=configs.filter(c=>c.enabled).length;
+document.getElementById('volume').textContent=configs.reduce((a,c)=>a+(+c.gb||0),0)+' GB';
+document.getElementById('allconfigs').innerHTML=configs.map(row).join('')||'<p>هنوز کانفیگی ثبت نشده است.</p>';
+document.getElementById('recent').innerHTML=configs.slice(0,4).map(row).join('');
+}
+
+function changePass(){
+if(document.getElementById('oldpass').value!==password)return toast('رمز فعلی درست نیست');
+let n=document.getElementById('newpass').value;
+if(n.length<6)return toast('رمز جدید حداقل ۶ حرف باشد');
+password=n;
+localStorage.setItem('wg4582_pass',n);
+toast('رمز پنل تغییر کرد');
+document.getElementById('oldpass').value='';
+document.getElementById('newpass').value='';
+}
+
+function theme(name){
+if(!['blue','purple','red','green','orange','light'].includes(name))name='blue';
+document.body.dataset.theme=name;
+localStorage.setItem('wg4582_theme',name);
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function toast(s){
+let t=document.getElementById('toast');
+t.textContent=s;
+t.style.display='block';
+setTimeout(()=>t.style.display='none',2300);
+}
+
+let th=localStorage.getItem('wg4582_theme');
+theme(th||'blue');
+</script>
+</body>
+  </html>
